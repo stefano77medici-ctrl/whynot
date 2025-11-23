@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Camiseta WN\u00d8T 1",
+    "precio": "$14.990",
+    "imagen": "images/img01.png"
+  },
+  {
+    "id": 2,
+    "nombre": "Camiseta WN\u00d8T 2",
+    "precio": "$14.990",
+    "imagen": "images/img02.png"
+  },
+  {
+    "id": 3,
+    "nombre": "Camiseta WN\u00d8T 3",
+    "precio": "$14.990",
+    "imagen": "images/img03.png"
+  },
+  {
+    "id": 4,
+    "nombre": "Camiseta WN\u00d8T 4",
+    "precio": "$14.990",
+    "imagen": "images/img04.png"
+  },
+  {
+    "id": 5,
+    "nombre": "Camiseta WN\u00d8T 5",
+    "precio": "$14.990",
+    "imagen": "images/img05.png"
+  },
+  {
+    "id": 6,
+    "nombre": "Camiseta WN\u00d8T 6",
+    "precio": "$14.990",
+    "imagen": "images/img06.png"
+  }
+]

@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Producto - WHY NØT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <h1><a href="index.html" style="color:white;text-decoration:none;">WHY NØT</a></h1>
+  </header>
+
+  <section class="producto-detalle">
+    <div class="product-view">
+      <img id="prod-img" src="" alt="Producto" />
+      <div class="info">
+        <h2 id="prod-nombre"></h2>
+        <p id="prod-precio"></p>
+        <label for="talle">Talle:</label>
+        <select id="talle">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+        </select>
+        <button onclick="document.getElementById('fotoInput').click()">Probar cómo me queda</button>
+        <input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="mostrarFoto(event)">
+        <div id="preview-zone">
+          <h3>Vista previa:</h3>
+          <canvas id="preview" width="300" height="400"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+    fetch("products.json")
+      .then(res => res.json())
+      .then(data => {
+        const p = data[id - 1];
+        document.getElementById("prod-img").src = p.imagen;
+        document.getElementById("prod-nombre").textContent = p.nombre;
+        document.getElementById("prod-precio").textContent = p.precio;
+      });
+
+    function mostrarFoto(event) {
+      const img = new Image();
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        img.src = e.target.result;
+        img.onload = function () {
+          const canvas = document.getElementById("preview");
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+
+<a href="https://wa.me/5491123456789" class="whatsapp-float" target="_blank">📱</a>
+
+</body>
+</html>
